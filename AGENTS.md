@@ -52,6 +52,8 @@ tags: [engineering-management] # optional, defaults to ["others"]
 draft: false # optional
 featured: false # optional
 canonicalURL: "..." # optional
+series: engineering-manager # optional, id from src/data/series.ts
+seriesPosition: 9 # required with series, episode number
 ```
 
 ## Conventions & pitfalls

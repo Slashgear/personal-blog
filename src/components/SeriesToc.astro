@@ -1,0 +1,51 @@
+---
+import { episodeLabel, type Series } from "../data/series";
+
+export interface Props {
+  series: Series;
+  episodes: { id: string; title: string; position: number }[];
+  currentId: string;
+}
+
+const { series, episodes, currentId } = Astro.props;
+
+const t =
+  series.lang === "fr"
+    ? { heading: `Série « ${series.name} »`, here: "vous êtes ici" }
+    : { heading: `“${series.name}” series`, here: "you are here" };
+---
+
+<nav aria-label={t.heading} class="series-toc">
+  <p class="series-title">{t.heading}</p>
+  <ol class="series-list">
+    {
+      episodes.map(e => (
+        <li value={e.position}>
+          {e.id === currentId ? (
+            <span aria-current="page">
+              {episodeLabel(e.title, series)} <em>({t.here})</em>
+            </span>
+          ) : (
+            <a href={`/posts/${e.id}/`}>{episodeLabel(e.title, series)}</a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  @reference "../styles/base.css";
+  .series-toc {
+    @apply mt-8 max-w-4xl rounded-sm border border-skin-line px-5 py-4;
+  }
+  .series-title {
+    @apply mb-2 font-semibold;
+  }
+  .series-list {
+    @apply list-decimal space-y-1 pl-5;
+  }
+  .series-list a {
+    @apply text-skin-accent decoration-dashed underline underline-offset-4 hover:opacity-80;
+  }
+</style>

@@ -10,6 +10,8 @@ language: fr
 ogImage: "./cover.webp"
 tags:
   - engineering-management
+series: engineering-manager
+seriesPosition: 4
 ---
 
 C'est le quatrième article de ma série sur ce que le rôle d'engineering
