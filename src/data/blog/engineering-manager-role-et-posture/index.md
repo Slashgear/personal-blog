@@ -2,6 +2,7 @@
 title: "Engineering manager : rôle et posture"
 description: "Premier article de ma série sur mon métier d'engineering manager : le rôle et la posture du manager d'équipe, à travers les conseils de mes mentors et collègues."
 pubDatetime: 2026-08-27
+modDatetime: 2026-12-08
 draft: false
 language: fr
 ogImage: "./cover.webp"
@@ -25,6 +26,17 @@ manager.
 
 Si ces articles ouvrent des voies à quelques personnes, alors j'en serai
 déjà ravi.
+
+**Sommaire de la série :**
+
+1. Rôle et posture (vous êtes ici)
+2. [Le 1:1 et le suivi individuel](/posts/engineering-manager-1-1-et-suivi-individuel)
+3. [Donner des objectifs et de la vision](/posts/engineering-manager-objectifs-et-vision)
+4. [Les métriques que je surveille](/posts/engineering-manager-metriques)
+5. [Le recrutement et l'onboarding](/posts/engineering-manager-recrutement-onboarding)
+6. [Une parenthèse sur l'IA et le lean](/posts/engineering-manager-ia-et-lean)
+7. [Le triangle et le suivi des irritants](/posts/engineering-manager-triangle-et-suivi-des-irritants)
+8. [Le calendrier de l'équipe et les congés](/posts/engineering-manager-calendrier-conges)
 
 ## Une référence avant les citations : "Engineering Management for the Rest of Us"
 
