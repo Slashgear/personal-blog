@@ -26,6 +26,10 @@ export interface Props {
   keywords?: string[];
   wordCount?: number;
   articleSection?: string;
+  /** Extra BlogPosting properties (series, translations…), merged as-is. */
+  articleExtras?: Record<string, unknown>;
+  /** Emit a ProfilePage about the author instead of the default WebSite. */
+  profilePage?: boolean;
 }
 
 const {
@@ -48,6 +52,8 @@ const {
   keywords = [],
   wordCount,
   articleSection,
+  articleExtras = {},
+  profilePage = false,
 } = Astro.props;
 
 // Normalize to a single line: block-scalar frontmatter can carry newlines.
@@ -65,6 +71,43 @@ const socialHrefs = SOCIALS.filter(s => s.active).map(s => s.href);
 const authorId = new URL("#author", SITE.website).href;
 const authorImage = new URL(pictureOfMe.src, Astro.url.origin).href;
 
+const authorPerson = {
+  "@type": "Person",
+  "@id": authorId,
+  name: SITE.author,
+  url: SITE.profile,
+  image: authorImage,
+  jobTitle: "Engineering Manager Frontend",
+  worksFor: {
+    "@type": "Organization",
+    name: "Scaleway",
+    url: "https://www.scaleway.com/",
+  },
+  sameAs: socialHrefs,
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": new URL("#website", SITE.website).href,
+  name: SITE.title,
+  url: SITE.website,
+  description: SITE.desc,
+  author: { "@id": authorId },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${new URL("/search/", SITE.website).href}?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
+
+// An article belongs to the site, and possibly to a series.
+const { isPartOf: extraIsPartOf, ...otherArticleExtras } = articleExtras;
+const articleIsPartOf = [{ "@id": website["@id"] }, ...(extraIsPartOf ? [extraIsPartOf] : [])];
+
 // Emit BlogPosting only on actual articles (they pass pubDatetime); every
 // other page describes the site itself. A BlogPosting with
 // `datePublished: "undefined"` is invalid structured data.
@@ -72,56 +115,41 @@ const structuredData = pubDatetime
   ? {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "@id": new URL("#article", canonicalURL).href,
+      url: canonicalURL,
       headline,
       description: pageDescription,
-      image: `${socialImageURL}`,
+      image: {
+        "@type": "ImageObject",
+        url: socialImageURL,
+        width: ogImageWidth,
+        height: ogImageHeight,
+      },
       mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL },
       datePublished: pubDatetime.toISOString(),
-      ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-      author: [
-        {
-          "@type": "Person",
-          "@id": authorId,
-          name: `${author}`,
-          url: `${profile}`,
-          image: authorImage,
-          sameAs: socialHrefs,
-        },
-      ],
-      publisher: {
-        "@type": "Person",
-        "@id": authorId,
-        name: `${author}`,
-        url: `${profile}`,
-      },
+      // Google recommends dateModified; an unrevised post was last modified
+      // when it was published.
+      dateModified: (modDatetime ?? pubDatetime).toISOString(),
+      author: [{ ...authorPerson, name: `${author}`, url: `${profile}` }],
+      publisher: { "@id": authorId, "@type": "Person", name: SITE.author },
+      isPartOf: articleIsPartOf,
       inLanguage: lang ?? "en",
       ...(keywords.length && { keywords: keywords.join(", ") }),
       ...(articleSection && { articleSection }),
       ...(wordCount && { wordCount }),
+      ...otherArticleExtras,
     }
-  : {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: SITE.title,
-      url: SITE.website,
-      description: SITE.desc,
-      author: {
-        "@type": "Person",
-        "@id": authorId,
-        name: SITE.author,
-        url: SITE.profile,
-        image: authorImage,
-        sameAs: socialHrefs,
-      },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: `${new URL("/search/", SITE.website).href}?q={search_term_string}`,
-        },
-        "query-input": "required name=search_term_string",
-      },
-    };
+  : profilePage
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: canonicalURL,
+        name: title,
+        inLanguage: lang ?? "en",
+        isPartOf: { "@id": website["@id"] },
+        mainEntity: authorPerson,
+      }
+    : website;
 ---
 
 <!doctype html>
@@ -201,15 +229,11 @@ const structuredData = pubDatetime
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": authorId,
-        name: SITE.author,
-        url: SITE.profile,
-        image: authorImage,
-        sameAs: socialHrefs,
-      })}
+      set:html={JSON.stringify(
+        structuredData === website
+          ? { "@context": "https://schema.org", ...authorPerson }
+          : website
+      )}
     />
 
     <!-- IBM Plex Mono is self-hosted via @fontsource (see src/styles/base.css) -->

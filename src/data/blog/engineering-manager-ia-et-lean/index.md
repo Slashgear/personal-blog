@@ -12,6 +12,8 @@ tags:
   - engineering-management
   - lean
   - ia
+series: engineering-manager
+seriesPosition: 6
 ---
 
 C'est le sixième article de ma série sur ce que le rôle d'engineering

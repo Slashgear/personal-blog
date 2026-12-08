@@ -10,6 +10,8 @@ language: fr
 ogImage: "./cover.webp"
 tags:
   - engineering-management
+series: engineering-manager
+seriesPosition: 8
 ---
 
 <!-- TODO(antoine): confirmer la date de publication (2026-10-14 par défaut, un mercredi). -->

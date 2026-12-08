@@ -13,6 +13,8 @@ import { SITE } from "@config";
 import { render } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import { getPostAlternates } from "../data/translations";
+import { series as allSeries } from "../data/series";
+import SeriesToc from "@components/SeriesToc.astro";
 
 export interface Props {
   post: CollectionEntry<"blog">;
@@ -31,6 +33,8 @@ const {
   modDatetime,
   tags,
   language,
+  series: seriesId,
+  seriesPosition,
 } = post.data;
 
 const { Content, headings } = await render(post);
@@ -70,6 +74,60 @@ const alternates = alt
     ]
   : [];
 
+// JSON-LD reference to another article (same @id as its own BlogPosting).
+const articleRef = (id: string, lang: string) => ({
+  "@type": "BlogPosting",
+  "@id": new URL("#article", postUrl(id)).href,
+  url: postUrl(id),
+  inLanguage: lang,
+});
+
+// Translations: the earlier publication is treated as the original; on the
+// same day, the French one is (French is the blog's main language).
+const otherPost = alt && posts.find(p => p.id === alt.otherId);
+const otherIsOriginal =
+  otherPost &&
+  (otherPost.data.pubDatetime.getTime() === pubDatetime.getTime()
+    ? alt.otherLang === "fr"
+    : otherPost.data.pubDatetime < pubDatetime);
+const translationExtras = otherPost
+  ? otherIsOriginal
+    ? { translationOfWork: articleRef(otherPost.id, alt.otherLang) }
+    : { workTranslation: articleRef(otherPost.id, alt.otherLang) }
+  : {};
+
+// Series: every published episode, in reading order.
+const series = seriesId ? allSeries[seriesId] : undefined;
+const seriesEpisodes = seriesId
+  ? posts
+      .filter(p => p.data.series === seriesId && p.data.seriesPosition)
+      .map(p => ({ id: p.id, title: p.data.title, position: p.data.seriesPosition! }))
+      .sort((a, b) => a.position - b.position)
+  : [];
+const seriesExtras =
+  series && seriesPosition && seriesEpisodes.length > 0
+    ? {
+        position: seriesPosition,
+        isPartOf: {
+          "@type": "CreativeWorkSeries",
+          "@id": new URL("#series", postUrl(seriesEpisodes[0].id)).href,
+          name: series.name,
+          description: series.description,
+          url: postUrl(seriesEpisodes[0].id),
+          inLanguage: series.lang,
+          hasPart: seriesEpisodes.map(e => ({
+            "@type": "BlogPosting",
+            "@id": new URL("#article", postUrl(e.id)).href,
+            url: postUrl(e.id),
+            name: e.title,
+            position: e.position,
+          })),
+        },
+      }
+    : {};
+
+const isFrench = (language || "en") === "fr";
+
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
   author,
@@ -88,6 +146,7 @@ const layoutProps = {
   keywords: tags,
   articleSection: tags[0],
   wordCount: post.body?.trim().split(/\s+/).filter(Boolean).length,
+  articleExtras: { ...translationExtras, ...seriesExtras },
 };
 
 // Related posts sharing at least one tag, to strengthen internal linking.
@@ -123,13 +182,13 @@ const nextPost =
         {
           "@type": "ListItem",
           position: 1,
-          name: "Home",
+          name: isFrench ? "Accueil" : "Home",
           item: new URL("/", Astro.site).href,
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: "Posts",
+          name: isFrench ? "Articles" : "Posts",
           item: new URL("/posts/", Astro.site).href,
         },
         {
@@ -186,6 +245,12 @@ const nextPost =
             )
           }
         </div>
+
+        {
+          series && seriesEpisodes.length > 1 && (
+            <SeriesToc series={series} episodes={seriesEpisodes} currentId={post.id} />
+          )
+        }
 
         <article id="article" class="prose max-w-none mt-8">
           <Content />

@@ -2,6 +2,7 @@ import { SITE } from "@config";
 import { glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "zod";
+import { seriesIds } from "./data/series";
 
 const blog = defineCollection({
   type: "content_layer",
@@ -19,6 +20,8 @@ const blog = defineCollection({
       description: z.string(),
       canonicalURL: z.string().optional(),
       language: z.string().optional(),
+      series: z.enum(seriesIds).optional(),
+      seriesPosition: z.number().int().positive().optional(),
     }),
 });
 
