@@ -7,6 +7,7 @@ description: >
   pour les juniors, et quelques conseils pour continuer à explorer.
 pubDatetime: 2026-12-11
 language: fr
+ogImage: "./cover.webp"
 draft: true
 tags:
   - ia
@@ -107,11 +108,13 @@ les forêts de la CI, le marais des tests de charge (cf. article tests de
 charge), les montagnes de Docker/Kubernetes/Rancher, la côte de
 l'accessibilité, le désert de Git… Garder des noms imagés. -->
 
-<!-- [À COMPLÉTER] Option : une illustration de la carte (ogImage / cover).
-Penser à un alt text descriptif pour pa11y. -->
+<!-- La carte de couverture est cover.webp, générée depuis carte.svg (source
+éditable). Pour la modifier : éditer carte.svg puis regénérer le webp en
+1200x630, densité 2. -->
 
 Ce qui fait mon expérience, ce n'est pas une région en particulier. C'est
-l'ensemble de ces décors, et la façon dont ils se touchent. Chacun d'eux a
+l'ensemble de ces décors, et la façon dont ils se touchent. C'est la carte
+que vous avez vue en haut de cet article. Chacun d'eux a
 repoussé un peu plus loin ma ligne d'horizon.
 
 ## Comment on conquiert une région
@@ -155,6 +158,8 @@ carte.
 Autrement dit : l'agentic coding accélère les déplacements **à l'intérieur**
 de l'horizon. Il ne le repousse pas.
 
+![Un train étiqueté « agent » file sur une boucle de rails qui relie les régions déjà connues (bundlers, CSS, asynchrone, compression), sans jamais franchir la ligne d'horizon. Seul un chemin parcouru à pied traverse l'horizon vers la brume.](./agent-train.svg)
+
 ## Les seniors voient loin
 
 C'est, je crois, la raison pour laquelle le marché ne cherche aujourd'hui
@@ -174,6 +179,8 @@ raccourci qui n'existe pas. L'IA multiplie une capacité qui existait déjà.
 Pour quelqu'un qui débute, la situation est très différente. Son horizon est
 au bout de son nez. Ce n'est pas un reproche, c'est simplement le point de
 départ de tout le monde.
+
+![Deux paysages côte à côte. À gauche, une personne senior voit de nombreuses régions connues jusqu'à une ligne d'horizon lointaine. À droite, une personne junior est dans le brouillard, la ligne d'horizon passe juste devant elle.](./senior-junior.svg)
 
 Et c'est là que la métaphore prend tout son sens : **prendre du recul, c'est
 voir loin**. Concevoir une architecture, juger une proposition, arbitrer entre
