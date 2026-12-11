@@ -32,9 +32,11 @@ repousser cet horizon, ou seulement à parcourir plus vite ce qui est déjà en
 deçà.
 
 Ma réponse, je l'assume : utiliser exclusivement l'agentic coding ne pousse
-ni à comprendre de nouveaux systèmes, ni à explorer. C'est une démarche
-fainéante, qui vise à aller un peu plus vite sur un chemin qu'on connaît
-déjà. L'outil n'est pas en cause ; c'est l'usage exclusif qui l'est.
+ni à comprendre de nouveaux systèmes, ni à explorer. C'est ce que j'appelle le
+« vibe doing » : une démarche où l'on s'intéresse assez peu au système qu'on
+construit, et où l'on court à la solution. On va un peu plus vite, sur un
+chemin qu'on connaît déjà. L'outil n'est pas en cause ; c'est cet usage
+exclusif qui l'est.
 
 Cet article part de cette image. Si vous débutez, il est aussi (surtout ?)
 pour vous : la dernière partie vous est adressée.
@@ -163,13 +165,12 @@ carte.
 Autrement dit : l'agentic coding accélère les déplacements **à l'intérieur**
 de l'horizon. Il ne le repousse pas.
 
-Et c'est là que je deviens franchement critique. Quand on ne fait plus que
-ça, quand chaque sujet nouveau est immédiatement confié à un agent, on ne
-cherche plus à comprendre : on cherche à finir. C'est une démarche
-fainéante. Pas au sens où elle serait honteuse, on a tous envie d'aller plus
-vite, mais au sens où elle évite précisément l'effort qui fait apprendre. Le
-gain est réel, mais il est modeste : on va **un peu** plus vite, et on
-n'explore plus rien.
+C'est là que le « vibe doing » me pose problème. Quand chaque sujet nouveau
+est immédiatement confié à un agent, on ne cherche plus à comprendre le
+système qu'on construit : on court à la solution. Je ne jette la pierre à
+personne, on a tous envie d'aller plus vite, et je le fais aussi. Mais cette
+course évite précisément l'effort qui fait apprendre. Le gain est réel, mais
+il est modeste : on va **un peu** plus vite, et on n'explore plus rien.
 
 ![Un train étiqueté « agent » file sur une boucle de rails qui relie les régions déjà connues (bundlers, CSS, asynchrone, compression), sans jamais franchir la ligne d'horizon. Seul un chemin parcouru à pied traverse l'horizon vers la brume.](./agent-train.svg)
 
@@ -237,8 +238,8 @@ Il y a pourtant une nuance importante. Un agent peut aussi servir de guide
 dans une région inconnue : lui demander d'expliquer un mécanisme, de lire du
 code avec moi, de me pointer la bonne partie d'une spécification. La
 différence entre **se faire porter** et **se faire guider** est, je crois, ce
-qui décide si on apprend encore. Mon reproche ne vise pas l'agent : il vise
-l'usage exclusif, celui où l'on ne descend jamais du train.
+qui décide si on apprend encore. Ce qui me gêne, ce n'est pas l'agent : c'est le
+« vibe doing », celui où l'on ne descend jamais du train.
 
 L'étude d'Anthropic le montre aussi : les participants qui ont posé à l'IA
 uniquement des questions conceptuelles, puis résolu les erreurs eux-mêmes,
