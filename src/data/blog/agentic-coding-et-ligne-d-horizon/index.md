@@ -222,6 +222,45 @@ plupart des régions de ma carte.
 Si on ne recrute plus de juniors, et que ceux qui débutent apprennent moins,
 qui seront les seniors dans dix ans ?
 
+## Toujours plus vite, et après nous ?
+
+C'est la partie de cet article qui m'inquiète le plus.
+
+L'IA générative pousse à aller plus vite, toujours plus vite. Chaque gain de
+productivité devient la nouvelle norme, et la norme suivante se négocie déjà.
+Dans cette course, il y a une dépense qui passe très vite pour un luxe :
+former et transmettre aux plus jeunes, à celles et ceux qui prendront notre
+place après nous.
+
+Le raisonnement des entreprises est simple, et je le comprends : « Pourquoi
+est-ce que je formerais des juniors, alors que mes concurrents ne le font pas
+et vont plus vite que moi ? » Prise isolément, chaque décision se défend.
+Former quelqu'un coûte du temps de senior, ralentit l'équipe pendant des
+mois, et rien ne garantit que la personne restera. Pendant ce temps, le
+concurrent qui n'embauche que des seniors augmentés à l'IA livre plus vite.
+
+Mais additionnées, ces décisions individuelles produisent un résultat que
+personne ne veut : un secteur qui a cessé de fabriquer ses propres seniors.
+C'est un dilemme du prisonnier à l'échelle d'une industrie entière. Chacun a
+intérêt à laisser les autres former, et si tout le monde fait ce calcul,
+plus personne ne forme. Les seniors d'aujourd'hui, eux, ne sont pas éternels.
+
+**[À COMPLÉTER : source]** Le chiffre sur la baisse des recrutements juniors
+(voir la section « Les seniors voient loin ») trouverait aussi sa place ici.
+
+Je ne crois pas que ce soit seulement un problème de ressources humaines. C'est
+un enjeu de société. La transmission est ce qui permet à un métier de
+survivre à ceux qui l'exercent. Un secteur qui ne la finance plus vit à
+crédit sur l'expérience de ses seniors actuels, et ce crédit a une échéance.
+
+Et pour être honnête, la réponse que nous apportons collectivement
+aujourd'hui m'inquiète beaucoup.
+
+<!-- [À COMPLÉTER] Ce que tu fais ou as fait concrètement pour la
+transmission (mentorat, Lyon JS, formations, encadrement en tant qu'EM),
+et éventuellement un appel aux entreprises et aux seniors qui lisent :
+qu'est-ce qu'ils peuvent faire à leur échelle ? -->
+
 ## Et les seniors, repoussent-ils encore leur horizon ?
 
 La question ne concerne d'ailleurs pas que les juniors. En tant que senior,
@@ -294,3 +333,7 @@ ligne d'horizon.
 
 Alors utilisez-les, sans hésiter. Mais de temps en temps, descendez du train
 et marchez.
+
+Et si vous êtes senior, prenez quelqu'un avec vous. L'horizon de la
+génération suivante dépend aussi du temps qu'on accepte de perdre à marcher
+à côté d'elle.
