@@ -27,9 +27,14 @@ Un paysage avec des vallées, des lacs, un château, des lignes de train, et
 tout au fond, une ligne d'horizon.
 
 Plus j'avance dans ma carrière, plus cette ligne s'éloigne. Et depuis
-l'arrivée des agents de code, je me pose une question que je n'arrive pas à
-évacuer : est-ce que ces outils m'aident à repousser cet horizon, ou
-seulement à parcourir plus vite ce qui est déjà en deçà ?
+l'arrivée des agents de code, je me suis demandé si ces outils m'aidaient à
+repousser cet horizon, ou seulement à parcourir plus vite ce qui est déjà en
+deçà.
+
+Ma réponse, je l'assume : utiliser exclusivement l'agentic coding ne pousse
+ni à comprendre de nouveaux systèmes, ni à explorer. C'est une démarche
+fainéante, qui vise à aller un peu plus vite sur un chemin qu'on connaît
+déjà. L'outil n'est pas en cause ; c'est l'usage exclusif qui l'est.
 
 Cet article part de cette image. Si vous débutez, il est aussi (surtout ?)
 pour vous : la dernière partie vous est adressée.
@@ -158,6 +163,14 @@ carte.
 Autrement dit : l'agentic coding accélère les déplacements **à l'intérieur**
 de l'horizon. Il ne le repousse pas.
 
+Et c'est là que je deviens franchement critique. Quand on ne fait plus que
+ça, quand chaque sujet nouveau est immédiatement confié à un agent, on ne
+cherche plus à comprendre : on cherche à finir. C'est une démarche
+fainéante. Pas au sens où elle serait honteuse, on a tous envie d'aller plus
+vite, mais au sens où elle évite précisément l'effort qui fait apprendre. Le
+gain est réel, mais il est modeste : on va **un peu** plus vite, et on
+n'explore plus rien.
+
 ![Un train étiqueté « agent » file sur une boucle de rails qui relie les régions déjà connues (bundlers, CSS, asynchrone, compression), sans jamais franchir la ligne d'horizon. Seul un chemin parcouru à pied traverse l'horizon vers la brume.](./agent-train.svg)
 
 ## Les seniors voient loin
@@ -224,7 +237,8 @@ Il y a pourtant une nuance importante. Un agent peut aussi servir de guide
 dans une région inconnue : lui demander d'expliquer un mécanisme, de lire du
 code avec moi, de me pointer la bonne partie d'une spécification. La
 différence entre **se faire porter** et **se faire guider** est, je crois, ce
-qui décide si on apprend encore.
+qui décide si on apprend encore. Mon reproche ne vise pas l'agent : il vise
+l'usage exclusif, celui où l'on ne descend jamais du train.
 
 L'étude d'Anthropic le montre aussi : les participants qui ont posé à l'IA
 uniquement des questions conceptuelles, puis résolu les erreurs eux-mêmes,
