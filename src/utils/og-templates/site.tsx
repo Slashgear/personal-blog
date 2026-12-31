@@ -19,6 +19,7 @@ export default async () => {
           position: "absolute",
           top: "-1px",
           right: "-1px",
+          boxSizing: "border-box",
           border: "4px solid #000",
           background: "#ecebeb",
           opacity: "0.9",
@@ -33,6 +34,9 @@ export default async () => {
 
       <div
         style={{
+          // Paint above the absolutely positioned shadow card, as in CSS.
+          position: "relative",
+          boxSizing: "border-box",
           border: "4px solid #000",
           background: "#fefbfb",
           borderRadius: "4px",
@@ -65,8 +69,8 @@ export default async () => {
               textAlign: "center",
             }}
           >
-            <p style={{ fontSize: 72, fontWeight: "bold" }}>{SITE.title}</p>
-            <p style={{ fontSize: 28 }}>{SITE.desc}</p>
+            <p style={{ margin: "1rem 0", fontSize: 72, fontWeight: "bold" }}>{SITE.title}</p>
+            <p style={{ margin: "1rem 0", fontSize: 28 }}>{SITE.desc}</p>
           </div>
 
           <div
