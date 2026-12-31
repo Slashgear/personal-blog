@@ -18,9 +18,9 @@ bun run build         # astro check + astro build (equivalent of CI gate)
 bun run build:timings # build + per-phase/plugin/page/image timing report (Astro 7.4+)
 bun run preview       # preview production build
 bun run sync          # regenerate astro content types
-bun run format        # oxfmt --write .
-bun run format:check  # oxfmt --check .
-bun run lint          # oxlint .
+bun run format        # bun fmt
+bun run format:check  # bun fmt --check
+bun run lint          # bun lint
 bun test              # unit tests (src/utils/utils.test.ts)
 bun run a11y          # pa11y checks against the local sitemap
 ```

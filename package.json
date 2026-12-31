@@ -9,9 +9,9 @@
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
-    "format:check": "oxfmt --check .",
-    "format": "oxfmt --write .",
-    "lint": "oxlint .",
+    "format:check": "bun fmt --check",
+    "format": "bun fmt",
+    "lint": "bun lint",
     "test": "bun test",
     "a11y": "npx --yes pa11y-ci@4.1.1 --config .pa11yci.json --sitemap http://localhost:4321/sitemap-0.xml --sitemap-find https://blog.slashgear.dev --sitemap-replace http://localhost:4321"
   },
@@ -41,8 +41,6 @@
     "@types/bun": "^1.5.0",
     "@types/lodash.kebabcase": "^4.1.9",
     "@types/react": "^19.3.4",
-    "oxfmt": "^0.65.0",
-    "oxlint": "^1.100.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

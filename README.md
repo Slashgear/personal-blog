@@ -40,9 +40,9 @@ Open [http://localhost:4321](http://localhost:4321).
 | `bun run build`        | Type-check with `astro check`, then build       |
 | `bun run preview`      | Preview the production build locally            |
 | `bun run sync`         | Generate the Astro content types (`astro sync`) |
-| `bun run format`       | Format the codebase with oxfmt                  |
+| `bun run format`       | Format the codebase with bun fmt                |
 | `bun run format:check` | Check formatting without writing                |
-| `bun run lint`         | Lint with oxlint                                |
+| `bun run lint`         | Lint with bun lint                              |
 | `bun test`             | Run unit tests                                  |
 | `bun run a11y`         | Run pa11y accessibility checks on the sitemap   |
 
