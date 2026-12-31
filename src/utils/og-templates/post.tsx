@@ -20,6 +20,7 @@ export default async (post: CollectionEntry<"blog">) => {
           position: "absolute",
           top: "-1px",
           right: "-1px",
+          boxSizing: "border-box",
           border: "4px solid #000",
           background: "#ecebeb",
           opacity: "0.9",
@@ -34,6 +35,9 @@ export default async (post: CollectionEntry<"blog">) => {
 
       <div
         style={{
+          // Paint above the absolutely positioned shadow card, as in CSS.
+          position: "relative",
+          boxSizing: "border-box",
           border: "4px solid #000",
           background: "#fefbfb",
           borderRadius: "4px",
@@ -56,6 +60,7 @@ export default async (post: CollectionEntry<"blog">) => {
         >
           <p
             style={{
+              margin: "1rem 0",
               fontSize: 72,
               fontWeight: "bold",
               maxHeight: "84%",

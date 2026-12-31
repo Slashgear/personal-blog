@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, vi } from "bun:test";
 import type { CollectionEntry } from "astro:content";
 import { slugifyStr, slugifyAll } from "./slugify";
 import postFilter from "./postFilter";
@@ -7,6 +7,10 @@ import getUniqueTags from "./getUniqueTags";
 import { shouldIncludeInSitemap } from "./sitemapFilter";
 
 type Blog = CollectionEntry<"blog">;
+
+// Since Bun 1.5, `bun test` sets import.meta.env.DEV to true like Vitest does.
+// These tests cover production behaviour, where scheduled posts are hidden.
+vi.stubEnv("DEV", false);
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -39,7 +43,6 @@ describe("postFilter", () => {
     expect(postFilter(post("p", { pubDatetime: new Date(Date.now() - DAY) }))).toBe(true);
   });
   it("drops posts scheduled beyond the margin (outside dev)", () => {
-    // import.meta.env.DEV is falsy under `bun test`
     expect(postFilter(post("future", { pubDatetime: new Date(Date.now() + DAY) }))).toBe(false);
   });
 });
