@@ -1,0 +1,4 @@
+[fmt]
+printWidth = 100
+# Minified and third-party assets
+ignorePatterns = ["public/"]
