@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="at-title at-desc" font-family="Georgia, 'Times New Roman', serif">
+  <title id="at-title">L'agent de code, un train rapide sur des rails déjà posés</title>
+  <desc id="at-desc">Un train étiqueté « agent » file à toute vitesse sur une boucle de rails qui relie les régions déjà connues : bundlers, CSS, asynchrone, compression. Les rails ne franchissent jamais la ligne d'horizon. Seul un chemin de traces de pas, parcouru à pied, part de la carte et traverse l'horizon vers la brume.</desc>
+  <defs>
+    <linearGradient id="at-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ddd3ee"/>
+      <stop offset="1" stop-color="#ece6e6"/>
+    </linearGradient>
+    <g id="at-walker" stroke="#3b2a14" stroke-width="3" stroke-linecap="round" fill="none">
+      <circle cx="0" cy="-46" r="8" fill="#f4ecd8"/>
+      <line x1="0" y1="-38" x2="0" y2="-16"/>
+      <line x1="0" y1="-32" x2="-10" y2="-22"/>
+      <line x1="0" y1="-32" x2="10" y2="-24"/>
+      <line x1="0" y1="-16" x2="-9" y2="0"/>
+      <line x1="0" y1="-16" x2="9" y2="0"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="500" fill="#f4ecd8"/>
+  <rect x="20" y="20" width="1160" height="130" fill="url(#at-sky)"/>
+  <text x="600" y="75" text-anchor="middle" font-size="24" font-style="italic" fill="#6d5c8f" opacity="0.75">terra incognita</text>
+  <rect x="20" y="150" width="1160" height="330" fill="#e8dcb9"/>
+  <line x1="20" y1="150" x2="1180" y2="150" stroke="#7e40c4" stroke-width="3" stroke-dasharray="14 8"/>
+  <text x="960" y="142" text-anchor="end" font-size="16" font-weight="bold" fill="#5b2d92">ligne d'horizon</text>
+
+  <!-- Boucle de rails -->
+  <g fill="none">
+    <ellipse id="at-loop" cx="560" cy="320" rx="420" ry="120"/>
+    <ellipse cx="560" cy="320" rx="420" ry="120" stroke="#6b4f2a" stroke-width="14" stroke-dasharray="3 8"/>
+    <ellipse cx="560" cy="320" rx="420" ry="120" stroke="#4a4a4a" stroke-width="7"/>
+    <ellipse cx="560" cy="320" rx="420" ry="120" stroke="#e8dcb9" stroke-width="3"/>
+  </g>
+
+  <!-- Régions desservies -->
+  <path d="M170 300 Q200 255 230 295 Q245 305 260 292 Q290 255 320 300 Z" fill="#a9bf8e"/>
+  <g fill="#f1c75b" stroke="#6b4f2a" stroke-width="1"><rect x="220" y="286" width="10" height="10"/><rect x="250" y="282" width="10" height="10"/></g>
+  <text x="245" y="322" text-anchor="middle" font-size="15" fill="#3b2a14">bundlers</text>
+
+  <ellipse cx="430" cy="350" rx="65" ry="24" fill="#8ec5d6" stroke="#5f8fa0" stroke-width="1.5"/>
+  <text x="430" y="355" text-anchor="middle" font-size="15" fill="#2f5664">CSS</text>
+
+  <g fill="#cfc4b0" stroke="#5a4a3a" stroke-width="1.5">
+    <rect x="620" y="262" width="44" height="34"/><rect x="611" y="250" width="13" height="46"/><rect x="660" y="250" width="13" height="46"/>
+  </g>
+  <path d="M636 262 l6 -14 l6 14 z" fill="#7e40c4"/>
+  <text x="642" y="318" text-anchor="middle" font-size="15" fill="#3b2a14">asynchrone</text>
+
+  <ellipse cx="830" cy="335" rx="60" ry="22" fill="#c9a86a" stroke="#6b4f2a" stroke-width="1.5"/>
+  <ellipse cx="830" cy="333" rx="40" ry="13" fill="#ead9a8"/>
+  <text x="830" y="378" text-anchor="middle" font-size="15" fill="#3b2a14">compression</text>
+
+  <!-- Le train « agent » en bas de la boucle -->
+  <g transform="translate(470 440)">
+    <g stroke="#7e40c4" stroke-width="3" stroke-linecap="round" opacity="0.6">
+      <line x1="-170" y1="-30" x2="-120" y2="-30"/>
+      <line x1="-190" y1="-18" x2="-120" y2="-18"/>
+      <line x1="-160" y1="-6" x2="-120" y2="-6"/>
+    </g>
+    <rect x="-110" y="-40" width="60" height="32" rx="4" fill="#9a6fd0" stroke="#3b2a14" stroke-width="2"/>
+    <rect x="-44" y="-40" width="60" height="32" rx="4" fill="#9a6fd0" stroke="#3b2a14" stroke-width="2"/>
+    <path d="M22 -8 V-44 H70 Q100 -44 104 -8 Z" fill="#7e40c4" stroke="#3b2a14" stroke-width="2"/>
+    <rect x="30" y="-38" width="18" height="14" fill="#e8f4f7" stroke="#3b2a14" stroke-width="1.5"/>
+    <g fill="#3b2a14"><circle cx="-95" cy="-6" r="6"/><circle cx="-65" cy="-6" r="6"/><circle cx="-29" cy="-6" r="6"/><circle cx="1" cy="-6" r="6"/><circle cx="40" cy="-6" r="7"/><circle cx="80" cy="-6" r="7"/></g>
+    <text x="-14" y="-18" text-anchor="middle" font-size="14" font-weight="bold" font-family="monospace" fill="#ffffff">agent</text>
+  </g>
+
+  <!-- Le chemin à pied qui traverse l'horizon -->
+  <path d="M1020 300 C1040 240 1000 200 1040 160 S1080 90 1060 40" fill="none" stroke="#3b2a14" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <use href="#at-walker" x="1035" y="205"/>
+  <text x="1070" y="255" font-size="16" font-style="italic" fill="#3b2a14">à pied,</text>
+  <text x="1070" y="275" font-size="16" font-style="italic" fill="#3b2a14">on repousse</text>
+  <text x="1070" y="295" font-size="16" font-style="italic" fill="#3b2a14">l'horizon</text>
+
+  <text x="40" y="190" font-size="18" font-weight="bold" fill="#3b2a14">L'agent va vite… sur des rails déjà posés</text>
+
+  <rect x="20" y="20" width="1160" height="460" fill="none" stroke="#8a6b3d" stroke-width="2"/>
+</svg>

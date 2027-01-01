@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="sj-title sj-desc" font-family="Georgia, 'Times New Roman', serif">
+  <title id="sj-title">L'horizon d'un profil senior et celui d'un profil junior</title>
+  <desc id="sj-desc">Deux paysages côte à côte. À gauche, la personne senior voit loin : de nombreuses régions connues s'étendent jusqu'à une ligne d'horizon lointaine. À droite, la personne junior est dans la brume : la ligne d'horizon passe juste devant elle, au bout de son nez.</desc>
+  <defs>
+    <linearGradient id="sj-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ddd3ee"/>
+      <stop offset="1" stop-color="#f4ecd8"/>
+    </linearGradient>
+    <linearGradient id="sj-fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6e0ec"/>
+      <stop offset="0.8" stop-color="#ece6e6"/>
+      <stop offset="1" stop-color="#ece6e6" stop-opacity="0"/>
+    </linearGradient>
+    <g id="sj-walker" stroke="#3b2a14" stroke-width="3" stroke-linecap="round" fill="none">
+      <circle cx="0" cy="-58" r="10" fill="#f4ecd8"/>
+      <line x1="0" y1="-48" x2="0" y2="-20"/>
+      <line x1="0" y1="-40" x2="-12" y2="-28"/>
+      <line x1="0" y1="-40" x2="12" y2="-28"/>
+      <line x1="0" y1="-20" x2="-10" y2="0"/>
+      <line x1="0" y1="-20" x2="10" y2="0"/>
+    </g>
+    <g id="sj-tree">
+      <path d="M0 0 l-7 14 h14 z" fill="#7d9a63"/>
+      <path d="M0 6 l-9 16 h18 z" fill="#6c8a55"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="500" fill="#f4ecd8"/>
+
+  <!-- Panneau senior -->
+  <g>
+    <rect x="20" y="20" width="570" height="460" fill="#e8dcb9"/>
+    <rect x="20" y="20" width="570" height="100" fill="url(#sj-sky)"/>
+    <path d="M20 120 L80 92 L140 112 L210 85 L290 115 L370 90 L450 114 L520 88 L590 106 L590 120 Z" fill="#b8aed0" opacity="0.5"/>
+    <line x1="20" y1="120" x2="590" y2="120" stroke="#7e40c4" stroke-width="3" stroke-dasharray="14 8"/>
+    <text x="580" y="112" text-anchor="end" font-size="15" font-weight="bold" fill="#5b2d92">ligne d'horizon</text>
+
+    <!-- Cône de vision -->
+    <path d="M305 362 L40 122 L570 122 Z" fill="#7e40c4" opacity="0.08"/>
+
+    <!-- Régions connues -->
+    <path d="M60 230 Q100 180 140 225 Q160 240 180 222 Q220 180 250 230 Z" fill="#a9bf8e"/>
+    <g fill="#f1c75b" stroke="#6b4f2a" stroke-width="1"><rect x="120" y="218" width="9" height="9"/><rect x="150" y="222" width="9" height="9"/><rect x="180" y="214" width="9" height="9"/></g>
+    <ellipse cx="420" cy="215" rx="70" ry="24" fill="#8ec5d6" stroke="#5f8fa0" stroke-width="1.5"/>
+    <g fill="#cfc4b0" stroke="#5a4a3a" stroke-width="1.5">
+      <rect x="270" y="150" width="36" height="28"/><rect x="263" y="140" width="11" height="38"/><rect x="302" y="140" width="11" height="38"/>
+    </g>
+    <path d="M283 150 l5 -12 l5 12 z" fill="#7e40c4"/>
+    <ellipse cx="500" cy="300" rx="55" ry="20" fill="#c9a86a" stroke="#6b4f2a" stroke-width="1.5"/>
+    <ellipse cx="500" cy="298" rx="38" ry="12" fill="#ead9a8"/>
+    <ellipse cx="110" cy="310" rx="45" ry="16" fill="#d7c99a" stroke="#8a6b3d" stroke-width="1"/>
+    <path d="M20 400 C150 380 220 330 300 280 S470 170 590 150" fill="none" stroke="#4a4a4a" stroke-width="4"/>
+    <path d="M20 400 C150 380 220 330 300 280 S470 170 590 150" fill="none" stroke="#6b4f2a" stroke-width="10" stroke-dasharray="2 7"/>
+    <use href="#sj-tree" x="230" y="300"/><use href="#sj-tree" x="380" y="150"/><use href="#sj-tree" x="540" y="230"/><use href="#sj-tree" x="70" y="150"/>
+
+    <use href="#sj-walker" x="305" y="420"/>
+    <text x="305" y="460" text-anchor="middle" font-size="20" font-weight="bold" fill="#3b2a14">Senior : l'horizon est loin</text>
+    <text x="40" y="52" font-size="24" font-weight="bold" fill="#3b2a14">Senior</text>
+  </g>
+
+  <!-- Panneau junior -->
+  <g>
+    <rect x="610" y="20" width="570" height="460" fill="#e8dcb9"/>
+    <rect x="610" y="20" width="570" height="330" fill="url(#sj-fog)"/>
+    <text x="895" y="190" text-anchor="middle" font-size="26" font-style="italic" fill="#6d5c8f" opacity="0.7">brouillard</text>
+    <text x="895" y="225" text-anchor="middle" font-size="20" font-style="italic" fill="#6d5c8f" opacity="0.6">? ? ?</text>
+
+    <line x1="610" y1="340" x2="1180" y2="340" stroke="#7e40c4" stroke-width="3" stroke-dasharray="14 8"/>
+    <text x="1170" y="332" text-anchor="end" font-size="15" font-weight="bold" fill="#5b2d92">ligne d'horizon</text>
+
+    <!-- Cône de vision très court -->
+    <path d="M895 362 L845 342 L945 342 Z" fill="#7e40c4" opacity="0.12"/>
+
+    <use href="#sj-tree" x="700" y="380"/><use href="#sj-tree" x="1100" y="370"/>
+
+    <use href="#sj-walker" x="895" y="420"/>
+    <text x="895" y="460" text-anchor="middle" font-size="20" font-weight="bold" fill="#3b2a14">Junior : l'horizon au bout du nez</text>
+    <text x="630" y="52" font-size="24" font-weight="bold" fill="#3b2a14">Junior</text>
+  </g>
+
+  <rect x="20" y="20" width="570" height="460" fill="none" stroke="#8a6b3d" stroke-width="2"/>
+  <rect x="610" y="20" width="570" height="460" fill="none" stroke="#8a6b3d" stroke-width="2"/>
+</svg>
