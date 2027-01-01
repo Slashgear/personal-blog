@@ -78,5 +78,6 @@ Contributions, issues and feature requests are welcome! See [CONTRIBUTING.md](CO
 
 ## License
 
-Copyright © 2020 [Antoine Caron](https://github.com/Slashgear).<br />
-This project is [MIT](LICENSE) licensed.
+The source code of this site is [MIT](LICENSE) licensed. It is based on the [AstroPaper](https://github.com/satnaing/astro-paper) theme by Sat Naing.
+
+The content (articles, talks and their images, in `src/data/`) is not covered by the MIT license: © [Antoine Caron](https://github.com/Slashgear), all rights reserved.
